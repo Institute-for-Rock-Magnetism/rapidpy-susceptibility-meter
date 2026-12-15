@@ -144,7 +144,9 @@ class MeterWindow(QtWidgets.QWidget):
         layout.setSpacing(10)
         title = QtWidgets.QLabel("Bartington MS2 / MS2B")
         title.setObjectName("meterTitle")
-        layout.addWidget(title)
+        self.title_row = QtWidgets.QHBoxLayout()
+        self.title_row.addWidget(title, 1)
+        layout.addLayout(self.title_row)
 
         connection = self._card(layout, "Connection")
         row = QtWidgets.QHBoxLayout()
@@ -758,4 +760,9 @@ def main() -> int:
     apply_main_glass_theme(app)
     window = MeterWindow()
     window.show()
+    from rapidpy_common.updates import start_module_updates
+    from . import __version__
+
+    start_module_updates(window, "susceptibility_meter", "RapidPy Susceptibility Meter", __version__,
+                         layout=window.title_row)
     return app.exec()
