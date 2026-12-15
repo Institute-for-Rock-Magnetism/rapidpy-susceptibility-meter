@@ -6,7 +6,7 @@ from time import monotonic
 
 from serial import Serial
 
-from rapid_main.susceptibility_transport import SusceptibilityTransportConfig
+from rapidpy_common.susceptibility_transport import SusceptibilityTransportConfig
 from rapidpy_common.bartington import ms2_command, prepare_ms2_serial, write_ms2_bytes
 from .port_probe import diagnostic_connection
 

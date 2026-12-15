@@ -9,7 +9,7 @@ import math
 from pathlib import Path
 import re
 
-from rapid_main.susceptibility_transport import SusceptibilityTransportConfig
+from rapidpy_common.susceptibility_transport import SusceptibilityTransportConfig
 from rapidpy_common.bartington import MS2_COMMAND_END
 
 

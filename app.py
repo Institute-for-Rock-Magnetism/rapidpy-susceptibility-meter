@@ -13,8 +13,8 @@ from time import monotonic
 from PySide6 import QtCore, QtGui, QtWidgets
 from serial.tools import list_ports
 
-from rapid_main.glass_theme import TOKENS, apply_main_glass_theme, set_semantic_status
-from rapid_main.susceptibility_transport import SusceptibilitySerialClient
+from rapidpy_common.glass_theme import TOKENS, apply_main_glass_theme, set_semantic_status
+from rapidpy_common.susceptibility_transport import SusceptibilitySerialClient
 from rapidpy_common.bartington import MS2_COMMAND_END
 from rapidpy_common.ui import apply_liquid_glass_theme, apply_window_bounds_guard, set_app_icon
 from rapidpy_common.safety_ui import ask_close_unverified

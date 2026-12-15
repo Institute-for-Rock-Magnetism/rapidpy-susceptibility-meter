@@ -4,7 +4,6 @@ from pathlib import Path
 import sys
 
 rapidpy_root = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(rapidpy_root / "rapid_main"))
 sys.path.insert(0, str(rapidpy_root))
 
 from susceptibility_meter.app import main
