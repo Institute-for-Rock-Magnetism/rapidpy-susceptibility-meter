@@ -1,5 +1,7 @@
 # Bartington Susceptibility Meter
 
+> Part of [RAPID](https://github.com/Institute-for-Rock-Magnetism/RAPID), the IRM 2G SQUID magnetometer software. This repository is pinned in RAPID at `RapidPy/susceptibility_meter`; build, install and test it from a RAPID checkout ([module repositories](https://github.com/Institute-for-Rock-Magnetism/RAPID/blob/main/docs/MODULE_REPOS.md)). It has its own version and releases. License: GPL-3.0.
+
 Standalone Windows bench app for a powered Bartington MS2 meter with an MS2B
 sensor and an RS-232 connection. Hardware commissioning is pending.
 
