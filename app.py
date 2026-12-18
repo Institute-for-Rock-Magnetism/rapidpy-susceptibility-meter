@@ -139,14 +139,24 @@ class MeterWindow(QtWidgets.QWidget):
         self._sync_controls()
 
     def _build(self) -> None:
-        layout = QtWidgets.QVBoxLayout(self)
+        outer = QtWidgets.QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        scroll = QtWidgets.QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QtWidgets.QFrame.Shape.NoFrame)
+        outer.addWidget(scroll)
+        body = QtWidgets.QWidget()
+        scroll.setWidget(body)
+        layout = QtWidgets.QVBoxLayout(body)
         layout.setContentsMargins(19, 17, 19, 17)
         layout.setSpacing(10)
         title = QtWidgets.QLabel("Bartington MS2 / MS2B")
         title.setObjectName("meterTitle")
         self.title_row = QtWidgets.QHBoxLayout()
+        self.title_row.setContentsMargins(19, 17, 19, 0)
         self.title_row.addWidget(title, 1)
-        layout.addLayout(self.title_row)
+        # The title and the version button stay in view; only the cards below scroll.
+        outer.insertLayout(0, self.title_row)
 
         connection = self._card(layout, "Connection")
         row = QtWidgets.QHBoxLayout()
@@ -154,6 +164,7 @@ class MeterWindow(QtWidgets.QWidget):
         self.port.setAccessibleName("Serial port")
         self.framing = QtWidgets.QLineEdit()
         self.framing.setAccessibleName("Baud, parity, data bits, stop bits")
+        self.framing.setMinimumWidth(100)
         self.framing.setMaximumWidth(128)
         self.import_button = QtWidgets.QPushButton("Import VB6 INI…")
         self.import_button.clicked.connect(self._import_ini)
@@ -293,6 +304,7 @@ class MeterWindow(QtWidgets.QWidget):
         split.setStretchFactor(0, 1)
         split.setStretchFactor(1, 1)
         split.setChildrenCollapsible(False)
+        self.setMinimumSize(980, 520)
 
     @staticmethod
     def _card(parent, title: str) -> QtWidgets.QVBoxLayout:
